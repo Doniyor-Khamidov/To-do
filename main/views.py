@@ -5,7 +5,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 
 
 class HomeView(LoginRequiredMixin,View):
-    login_url = '/login/'
+    login_url = '/auth/login/'
 
     def get(self, request):
 
@@ -28,7 +28,7 @@ class HomeView(LoginRequiredMixin,View):
         return redirect('home')
 
 class TaskEditView(LoginRequiredMixin,View):
-    login_url = '/login/'
+    login_url = '/auth/login/'
 
     def get(self, request, pk):
         task = get_object_or_404(Task, pk=pk, user=request.user)
@@ -47,7 +47,7 @@ class TaskEditView(LoginRequiredMixin,View):
         return redirect('home')
 
 class TaskDeleteView(LoginRequiredMixin, View):
-    login_url = '/login/'
+    login_url = '/auth/login/'
 
     def get(self, request, pk):
         task = get_object_or_404(Task, pk=pk, user=request.user)
